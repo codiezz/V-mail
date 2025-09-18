@@ -236,7 +236,7 @@ def compose_email():
         
         update_status("⚙️ Preparing email...", "#BB86FC")
         msg = MIMEMultipart()
-        msg['From'] = "vmailsys123@gmail.com"
+        msg['From'] = "" // enter ur email
         msg['To'] = receiver_email
         msg['Subject'] = subject
         msg.attach(MIMEText(body, "plain"))
@@ -252,7 +252,7 @@ def compose_email():
             file_type = listen().lower()
             
             # Define the base directory
-            base_dir = "D:/FinalYearProject/100% code/100% code/"
+            base_dir = "_____________________-enter ur file location"
             
             # Handle different file types
             if file_type in ["pdf", "document", "pdf document"]:
@@ -321,8 +321,8 @@ def compose_email():
         update_status("📤 Sending email...", "#BB86FC")
         server = smtplib.SMTP("smtp.gmail.com", 587)
         server.starttls()
-        server.login("vmailsys123@gmail.com", "hxudbpvrjezatckp")
-        server.sendmail("vmailsys123@gmail.com", receiver_email, msg.as_string())
+        server.login("enter ur email", "app password")
+        server.sendmail("ur email", receiver_email, msg.as_string())
         server.quit()
         
         update_status("✅ Email sent successfully!", "#03DAC5")
@@ -340,7 +340,7 @@ def check_inbox():
         update_status("📩 Connecting to inbox...", "#BB86FC")
         # Connect to Gmail IMAP Server
         mail = imaplib.IMAP4_SSL('imap.gmail.com', 993)
-        mail.login('vmailsys123@gmail.com', 'hxudbpvrjezatckp')  # Use App Password
+        mail.login('ur email', 'password')  # Use App Password
 
         # Select inbox
         mail.select("Inbox")
@@ -434,7 +434,7 @@ def delete_email():
     try:
         update_status("🗑️ Preparing to delete email...", "#BB86FC")
         imap = imaplib.IMAP4_SSL("imap.gmail.com")
-        imap.login('vmailsys123@gmail.com', 'hxudbpvrjezatckp')
+        imap.login('ur email', 'password')
         imap.select("INBOX")
         
         speak("Please speak the subject of the email you want to delete")
@@ -599,4 +599,5 @@ def main():
 # If run directly (not imported)
 if __name__ == "__main__":
     root = main()
+
     root.mainloop()
